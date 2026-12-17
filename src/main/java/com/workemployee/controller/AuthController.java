@@ -7,6 +7,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.workemployee.dto.LoginRequest;
 import com.workemployee.dto.LoginResponse;
+import com.workemployee.dto.RegisterRequest;
 import com.workemployee.dto.RegisterResponse;
 import com.workemployee.entity.User;
 import com.workemployee.service.JwtService;
@@ -26,8 +27,16 @@ public class AuthController {
 
     // Register a new user
     @PostMapping("/register")
-    public RegisterResponse registerUser(@RequestBody User user) {
+    public RegisterResponse registerUser(
+            @RequestBody RegisterRequest request) {
 
+        User user = new User();
+
+        user.setName(request.getName());
+        user.setEmail(request.getEmail());
+        user.setPassword(request.getPassword());
+
+        // Every new registration gets USER role
         user.setRole("USER");
 
         try {
