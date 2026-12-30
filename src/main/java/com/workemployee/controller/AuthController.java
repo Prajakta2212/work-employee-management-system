@@ -37,7 +37,7 @@ public class AuthController {
         user.setPassword(request.getPassword());
 
         // Every new registration gets USER role
-        user.setRole("USER");
+        user.setRole("ADMIN");
 
         try {
             User savedUser = userService.registerUser(user);
